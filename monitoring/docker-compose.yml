@@ -1,0 +1,26 @@
+services:                                                     # Define the 3 containers that make up our monitoring stack
+  blackbox_exporter:                                          # Service 1: probes our live S3 website over HTTP
+    image: prom/blackbox-exporter                             # Official Prometheus Blackbox Exporter container image
+    container_name: blackbox_exporter                         # Fixed container hostname so Prometheus can reach it by name
+    ports:                                                    # Port forwarding between host PC and container
+      - "9115:9115"                                           # Expose Blackbox Exporter UI and /probe endpoint on localhost:9115
+    volumes:                                                  # Mount local config files into the container
+      - ./blackbox.yml:/etc/blackbox_exporter/config.yml      # Map our local blackbox.yml to the exporter's expected config path
+
+  prometheus:                                                 # Service 2: scrapes metrics and stores time-series data
+    image: prom/prometheus                                    # Official Prometheus time-series database container image
+    container_name: prometheus                                # Fixed container name for Prometheus
+    ports:                                                    # Port forwarding between host PC and container
+      - "9090:9090"                                           # Expose Prometheus web UI and PromQL explorer on localhost:9090
+    volumes:                                                  # Mount local config files into the container
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml       # Map our local prometheus.yml to Prometheus's expected config path
+    depends_on:                                               # Control container startup order
+      - blackbox_exporter                                     # Start blackbox_exporter before Prometheus starts scraping
+
+  grafana:                                                    # Service 3: visualizes Prometheus metrics with dashboards and graphs
+    image: grafana/grafana                                    # Official Grafana analytics and dashboarding container image
+    container_name: grafana                                   # Fixed container name for Grafana
+    ports:                                                    # Port forwarding between host PC and container
+      - "3000:3000"                                           # Expose Grafana web dashboard on localhost:3000
+    depends_on:                                               # Control container startup order
+      - prometheus                                            # Start Prometheus before Grafana connects to it as a data source

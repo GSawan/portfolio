@@ -1,0 +1,24 @@
+name: Deploy Portfolio to AWS S3                                      # Display name of this workflow in the GitHub Actions tab
+
+on:                                                                   # Event trigger block that defines when this workflow runs
+  push:                                                               # Run automatically whenever commits are pushed to GitHub
+    branches:                                                         # Filter which Git branches trigger this pipeline
+      - main                                                          # Only deploy when pushing to the main branch
+  workflow_dispatch:                                                  # Also allow manual one-click deployment from GitHub Actions UI
+
+jobs:                                                                 # Container for all jobs in this CI/CD workflow
+  deploy:                                                             # Unique ID for our deployment job
+    runs-on: ubuntu-latest                                            # Launch a fresh GitHub-hosted Ubuntu Linux virtual machine
+    steps:                                                            # Sequential list of steps executed inside the runner VM
+      - name: Checkout repository code                                # Step 1 label shown in the GitHub Actions log
+        uses: actions/checkout@v4                                     # Official GitHub action to pull repository files into the VM
+
+      - name: Configure AWS credentials                               # Step 2 label shown in the GitHub Actions log
+        uses: aws-actions/configure-aws-credentials@v4                # Official AWS action to authenticate the AWS CLI using IAM keys
+        with:                                                         # Input parameters passed to the AWS credentials action
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}         # Read IAM Access Key ID securely from GitHub Secrets
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }} # Read IAM Secret Access Key securely from GitHub Secrets
+          aws-region: ${{ secrets.AWS_REGION || 'ap-south-1' }}       # Use AWS_REGION secret if set, otherwise default to ap-south-1
+
+      - name: Sync website files to AWS S3                            # Step 3 label shown in the GitHub Actions log
+        run: aws s3 sync . s3://${{ secrets.S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "monitoring/*" --exclude "VIVA_CHEATSHEET.md" # Upload website files to S3, delete removed files, and skip repo/monitoring files

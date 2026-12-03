@@ -1,0 +1,7 @@
+modules:                                                # Top-level dictionary of probe modules supported by Blackbox Exporter
+  http_2xx:                                             # Module name used by Prometheus (expects HTTP 200-299 success codes)
+    prober: http                                        # Use the HTTP prober to test web endpoints
+    timeout: 5s                                         # Fail the probe if the website takes longer than 5 seconds to respond
+    http:                                               # HTTP-specific configuration options for this probe
+      method: GET                                       # Send an HTTP GET request just like a browser loading the page
+      preferred_ip_protocol: "ip4"                      # Prefer IPv4 DNS resolution so Docker containers reach S3 reliably

@@ -1,0 +1,18 @@
+global:                                                 # Global settings shared across all Prometheus scrape jobs
+  scrape_interval: 10s                                  # Collect fresh uptime and latency metrics every 10 seconds
+
+scrape_configs:                                         # List of jobs telling Prometheus which targets to scrape
+  - job_name: "blackbox"                                # Name of this job attached as job="blackbox" on metrics
+    metrics_path: /probe                                # Endpoint on Blackbox Exporter that runs live HTTP probes
+    params:                                             # Query parameters passed to the /probe endpoint
+      module: [http_2xx]                                # Instruct Blackbox Exporter to use our http_2xx probe module
+    static_configs:                                     # Fixed list of website URLs to monitor
+      - targets:                                        # Target websites to probe (replace placeholder URL below)
+          - http://gajjela-sawan-portfolio.s3-website.eu-north-1.amazonaws.com      # Live AWS S3 website endpoint URL to monitor
+    relabel_configs:                                    # Rules that rewrite labels so Prometheus scrapes via Blackbox
+      - source_labels: [__address__]                    # Read the S3 website URL from the targets list above
+        target_label: __param_target                    # Pass that S3 URL as ?target=<url> to Blackbox Exporter
+      - source_labels: [__param_target]                 # Read the ?target=<url> value
+        target_label: instance                          # Save the S3 URL as the 'instance' label on stored metrics
+      - target_label: __address__                       # Override the destination host and port that Prometheus connects to
+        replacement: blackbox_exporter:9115             # Route the /probe HTTP request to the blackbox_exporter container
