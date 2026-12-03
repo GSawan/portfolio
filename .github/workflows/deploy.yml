@@ -21,4 +21,4 @@ jobs:                                                                 # Containe
           aws-region: ${{ secrets.AWS_REGION || 'ap-south-1' }}       # Use AWS_REGION secret if set, otherwise default to ap-south-1
 
       - name: Sync website files to AWS S3                            # Step 3 label shown in the GitHub Actions log
-        run: aws s3 sync . s3://${{ secrets.S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "monitoring/*" --exclude "VIVA_CHEATSHEET.md" # Upload website files to S3, delete removed files, and skip repo/monitoring files
+        run: aws s3 sync . s3://${{ secrets.S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "monitoring/*" --exclude "studio/*" --exclude ".gitignore" --exclude ".nojekyll" --exclude "VIVA_CHEATSHEET.md" # Upload compiled site/media to S3 while skipping repo, studio source, and monitoring files
