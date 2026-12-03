@@ -73,7 +73,7 @@
    docker compose up -d
    ```
 3. Verify Prometheus is scraping cleanly: open **`http://localhost:9090/targets`** → confirm `blackbox` target state is **`UP`**.
-4. Open Grafana at **`http://localhost:3000`** → log in with **`admin` / `admin`** (skip password change if prompted).
+4. Open Grafana at **`http://localhost:3001`** → log in with **`admin` / `admin`** (skip password change if prompted).
 5. Connect Prometheus to Grafana:
    - Left menu → **Connections → Data sources → Add data source → Prometheus**.
    - Set **Prometheus server URL** to **`http://prometheus:9090`** *(Use container name `prometheus`, NOT `localhost`!)*
@@ -180,4 +180,4 @@
 - **0:40–0:50 — Show Live Visitor Alert:**  
   Switch to your **Webhook.site** tab → point out the brand-new incoming JSON request triggered by your page refresh showing **City, Country, IP, Device/User-Agent, and Timestamp**.
 - **0:50–1:00 — Show Prometheus & Grafana Monitoring:**  
-  Switch to **Grafana (`http://localhost:3000`)** → point at **`probe_success = 1`** (UP) and the live **`probe_duration_seconds`** latency graph updating every 10 seconds.
+  Switch to **Grafana (`http://localhost:3001`)** → point at **`probe_success = 1`** (UP) and the live **`probe_duration_seconds`** latency graph updating every 10 seconds.

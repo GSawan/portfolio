@@ -21,6 +21,6 @@ services:                                                     # Define the 3 con
     image: grafana/grafana                                    # Official Grafana analytics and dashboarding container image
     container_name: grafana                                   # Fixed container name for Grafana
     ports:                                                    # Port forwarding between host PC and container
-      - "3000:3000"                                           # Expose Grafana web dashboard on localhost:3000
+      - "3001:3000"                                           # Expose Grafana web dashboard on localhost:3001 (avoids local port 3000 conflict)
     depends_on:                                               # Control container startup order
       - prometheus                                            # Start Prometheus before Grafana connects to it as a data source
