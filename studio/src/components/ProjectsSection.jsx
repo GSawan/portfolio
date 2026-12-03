@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ExternalLink, Sparkles } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useTilt3D } from "../hooks/useTilt3D";
 import { spaceSound } from "../utils/sound";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Lightweight FPS-capped mini DBSCAN Swarm Anomaly simulation canvas
+// Lightweight FPS-capped mini DBSCAN Swarm Anomaly simulation canvas on pure #000000 OLED black
 function SwarmMiniPreview() {
   const canvasRef = useRef(null);
 
@@ -52,13 +52,12 @@ function SwarmMiniPreview() {
           if (d.y < 16 || d.y > h - 16) d.vy *= -1;
         }
 
-        // Draw communication links between nearby healthy drones
         if (!d.rogue) {
           for (const o of drones) {
             if (o.rogue || o === d) continue;
             const dist = Math.hypot(d.x - o.x, d.y - o.y);
             if (dist < 62) {
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.2)";
+              ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
               ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(d.x, d.y);
@@ -69,10 +68,10 @@ function SwarmMiniPreview() {
         }
 
         if (d.rogue) {
-          ctx.strokeStyle = "rgba(244, 63, 94, 0.65)";
-          ctx.lineWidth = 1.3;
+          ctx.strokeStyle = "rgba(244, 63, 94, 0.7)";
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.arc(d.x, d.y, 12, 0, Math.PI * 2);
+          ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
           ctx.stroke();
         }
 
@@ -93,31 +92,30 @@ function SwarmMiniPreview() {
 }
 
 function ProjectCard({ project }) {
-  const { ref, tiltProps } = useTilt3D(5.5);
+  const { ref, tiltProps } = useTilt3D(5);
 
   return (
     <article
       ref={ref}
       {...tiltProps}
       onMouseEnter={() => spaceSound.playChime(620, 0.04)}
-      className="project-stagger glass-panel group flex flex-col overflow-hidden rounded-2xl transition-all duration-300"
+      className="project-stagger glass-panel group flex flex-col overflow-hidden rounded-2xl transition-colors duration-200"
     >
-      {/* Visual Mockup Banner (Clean interactive preview + Coming Soon badge for real screenshots) */}
-      <div className="relative flex h-44 w-full items-center justify-center overflow-hidden border-b border-purple-500/25 bg-[radial-gradient(circle_at_50%_40%,rgba(112,66,248,0.24),rgba(3,0,20,0.96))]">
+      {/* Flat Pitch-Black Preview Frame */}
+      <div className="relative flex h-44 w-full items-center justify-center overflow-hidden border-b border-white/10 bg-black">
         {project.preview}
-        <span className="font-mono-tech absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-purple-400/35 bg-[#030014]/85 px-2.5 py-1 text-[11px] font-medium text-purple-200">
-          <Sparkles className="h-3 w-3 text-cyan-300" />
-          <span>{project.previewLabel}</span>
+        <span className="font-mono-tech absolute top-3 right-3 rounded-full border border-white/20 bg-black px-2.5 py-1 text-[11px] font-medium text-slate-300">
+          {project.previewLabel}
         </span>
       </div>
 
       {/* Card Content */}
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-3 flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-bold text-white transition-colors group-hover:text-purple-200">
+          <h3 className="font-display text-lg font-bold text-white">
             {project.title}
           </h3>
-          <span className="font-mono-tech shrink-0 text-xs font-semibold text-cyan-300">
+          <span className="font-mono-tech shrink-0 text-xs font-semibold text-slate-400">
             {project.date}
           </span>
         </div>
@@ -125,7 +123,7 @@ function ProjectCard({ project }) {
         <ul className="mb-5 space-y-2 text-sm leading-relaxed text-slate-300">
           {project.bullets.map((b, i) => (
             <li key={i} className="flex gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400" />
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
               <span>{b}</span>
             </li>
           ))}
@@ -136,7 +134,7 @@ function ProjectCard({ project }) {
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 transition hover:text-cyan-300"
+            className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 transition hover:text-white"
           >
             <span>{project.githubLabel}</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -146,7 +144,7 @@ function ProjectCard({ project }) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono-tech rounded-md border border-purple-500/30 bg-purple-950/50 px-2.5 py-1 text-[11px] font-medium text-purple-100"
+                className="font-mono-tech rounded-md border border-white/15 bg-black px-2.5 py-1 text-[11px] font-medium text-slate-200"
               >
                 {tag}
               </span>
@@ -172,14 +170,12 @@ const PROJECTS = [
     ],
     tags: ["Python", "OpenCV", "COLMAP", "NeRF", "FastAPI", "Next.js", "Three.js", "Docker"],
     preview: (
-      <div className="flex flex-col items-center gap-2 text-center">
-        <svg viewBox="0 0 220 110" className="h-28 w-56 drop-shadow-[0_0_14px_rgba(168,85,247,0.75)]" fill="none">
-          <circle cx="110" cy="55" r="36" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="4 4" />
-          <ellipse cx="110" cy="55" rx="54" ry="18" stroke="#38bdf8" strokeWidth="1.5" transform="rotate(-16 110 55)" />
-          <ellipse cx="110" cy="55" rx="54" ry="18" stroke="#c084fc" strokeWidth="1.5" transform="rotate(16 110 55)" />
-          <circle cx="110" cy="55" r="10" fill="rgba(56,189,248,0.45)" stroke="#f8fafc" />
-        </svg>
-      </div>
+      <svg viewBox="0 0 220 110" className="h-28 w-56" fill="none">
+        <circle cx="110" cy="55" r="36" stroke="#a855f7" strokeWidth="1.4" strokeDasharray="4 4" />
+        <ellipse cx="110" cy="55" rx="54" ry="18" stroke="#38bdf8" strokeWidth="1.4" transform="rotate(-16 110 55)" />
+        <ellipse cx="110" cy="55" rx="54" ry="18" stroke="#c084fc" strokeWidth="1.4" transform="rotate(16 110 55)" />
+        <circle cx="110" cy="55" r="9" stroke="#ffffff" strokeWidth="1.2" />
+      </svg>
     ),
   },
   {
@@ -208,14 +204,12 @@ const PROJECTS = [
     ],
     tags: ["Python", "FastAPI", "Redis", "REST API"],
     preview: (
-      <div className="flex flex-col items-center gap-2">
-        <svg viewBox="0 0 240 100" className="h-24 w-60 drop-shadow-[0_0_14px_rgba(56,189,248,0.65)]" fill="none">
-          <path d="M25 50 H215" stroke="rgba(168,85,247,0.4)" strokeWidth="2" />
-          <path d="M55 32 L115 50 L55 68" stroke="#38bdf8" strokeWidth="2" />
-          <circle cx="120" cy="50" r="18" fill="rgba(16,185,129,0.22)" stroke="#10b981" strokeWidth="1.8" />
-          <circle cx="185" cy="50" r="12" fill="rgba(168,85,247,0.28)" stroke="#a855f7" strokeWidth="1.8" />
-        </svg>
-      </div>
+      <svg viewBox="0 0 240 100" className="h-24 w-60" fill="none">
+        <path d="M25 50 H215" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
+        <path d="M55 32 L115 50 L55 68" stroke="#38bdf8" strokeWidth="1.6" />
+        <circle cx="120" cy="50" r="16" stroke="#10b981" strokeWidth="1.6" />
+        <circle cx="185" cy="50" r="11" stroke="#a855f7" strokeWidth="1.6" />
+      </svg>
     ),
   },
 ];
@@ -229,15 +223,14 @@ export function ProjectsSection() {
 
     const ctx = gsap.context(() => {
       gsap.from(".project-stagger", {
-        y: 26,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.12,
+        y: 18,
+        duration: 0.45,
+        stagger: 0.06,
         ease: "power3.out",
-        clearProps: "all",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: el,
-          start: "top 80%",
+          start: "top 92%",
           once: true,
         },
       });
@@ -251,11 +244,11 @@ export function ProjectsSection() {
       <div className="mb-12 text-center">
         <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
           Featured{" "}
-          <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+          <span className="font-editorial text-[1.15em] text-white">
             AI &amp; Engineering Projects
           </span>
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
           Interactive 3D vision pipelines, autonomous anomaly clustering, and high-throughput backends.
         </p>
       </div>

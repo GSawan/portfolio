@@ -8,11 +8,11 @@ export function ContactFooter() {
         <div className="mb-12 text-center">
           <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
             Get in{" "}
-            <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="font-editorial text-[1.15em] text-white">
               Touch
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400 sm:text-base">
             Open to AI / Machine Learning Engineering, Computer Vision, and Research Internships.
           </p>
         </div>
@@ -22,22 +22,22 @@ export function ContactFooter() {
             href="mailto:sawangajjela@gmail.com"
             className="glass-panel rounded-2xl p-6 transition hover:-translate-y-1"
           >
-            <Mail className="mb-3 h-5 w-5 text-purple-300" />
+            <Mail className="mb-3 h-5 w-5 text-white" />
             <h3 className="font-display text-base font-bold text-white">Email</h3>
             <p className="mt-1 text-sm text-slate-400">Direct inbox for AI/ML roles</p>
-            <p className="mt-2 break-all text-sm font-semibold text-cyan-300">sawangajjela@gmail.com</p>
+            <p className="mt-2 break-all text-sm font-semibold text-slate-200">sawangajjela@gmail.com</p>
           </a>
 
           <a
             href="tel:+917013821693"
             className="glass-panel rounded-2xl p-6 transition hover:-translate-y-1"
           >
-            <Phone className="mb-3 h-5 w-5 text-cyan-300" />
+            <Phone className="mb-3 h-5 w-5 text-white" />
             <h3 className="font-display text-base font-bold text-white">Phone</h3>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">
               <MapPin className="h-3.5 w-3.5" /> Hyderabad, India
             </p>
-            <p className="mt-2 text-sm font-semibold text-cyan-300">+91-7013821693</p>
+            <p className="mt-2 text-sm font-semibold text-slate-200">+91-7013821693</p>
           </a>
 
           <div className="glass-panel rounded-2xl p-6">
@@ -48,7 +48,7 @@ export function ContactFooter() {
                 href="https://github.com/GSawan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-300 transition hover:text-cyan-300"
+                className="text-slate-200 transition hover:text-white"
               >
                 github.com/GSawan →
               </a>
@@ -56,7 +56,7 @@ export function ContactFooter() {
                 href="https://linkedin.com/in/gajjelasawan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-300 transition hover:text-purple-300"
+                className="text-slate-200 transition hover:text-white"
               >
                 linkedin.com/in/gajjelasawan →
               </a>
@@ -65,7 +65,7 @@ export function ContactFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-purple-500/20 py-8 text-center text-xs text-slate-400 sm:text-sm">
+      <footer className="border-t border-white/10 py-8 text-center text-xs text-slate-500 sm:text-sm">
         Gajjela Sawan • AI &amp; Machine Learning Engineer • 3D Vision, NeRF &amp; Deep Learning
       </footer>
     </>

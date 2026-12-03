@@ -21,6 +21,15 @@ export function VisitorTracker() {
           ip = geoData.ip || "Unknown";
           city = geoData.city || "Unknown";
           country = geoData.country_name || "Unknown";
+        } else {
+          // Fallback geolocation provider if ipapi.co hits rate limit
+          const altRes = await fetch("https://ipwho.is/");
+          if (altRes.ok) {
+            const altData = await altRes.json();
+            ip = altData.ip || "Unknown";
+            city = altData.city || "Unknown";
+            country = altData.country || "Unknown";
+          }
         }
       } catch {
         // Silently ignore ad-blocker or rate-limit errors

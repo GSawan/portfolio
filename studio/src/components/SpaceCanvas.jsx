@@ -1,9 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
-// Adaptive cosmic starfield + flowing glowing dust canvas:
-// - Caps DPR <= 1.5 & FPS ~45 so laptops/phones stay ice-cool
-// - Reduces particle count by ~55% on mobile screens
-// - Pauses automatically when browser tab is hidden or user prefers reduced motion
+// Pure OLED #000000 starfield canvas: crisp white pinpoint stars only (zero blurry purple/colored dust blobs)
 export function SpaceCanvas() {
   const canvasRef = useRef(null);
 
@@ -19,7 +16,6 @@ export function SpaceCanvas() {
     let width = 0;
     let height = 0;
     let stars = [];
-    let dust = [];
     let mouseX = 0;
     let mouseY = 0;
 
@@ -32,27 +28,15 @@ export function SpaceCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const isMobile = width < 768;
-      const starCount = isMobile ? 55 : 120;
-      const dustCount = isMobile ? 16 : 36;
+      const starCount = isMobile ? 60 : 130;
 
       stars = Array.from({ length: starCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.3 + 0.35,
-        vy: Math.random() * 0.32 + 0.08,
+        r: Math.random() * 1.2 + 0.3,
+        vy: Math.random() * 0.3 + 0.08,
         alpha: Math.random() * 0.7 + 0.25,
         twinkle: (Math.random() * 0.015 + 0.005) * (Math.random() > 0.5 ? 1 : -1),
-      }));
-
-      const colors = ["rgba(168, 85, 247,", "rgba(56, 189, 248,", "rgba(226, 232, 240,"];
-      dust = Array.from({ length: dustCount }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.5 + 1.2,
-        vx: (Math.random() - 0.35) * 0.4,
-        vy: Math.random() * 0.48 + 0.16,
-        alpha: Math.random() * 0.35 + 0.14,
-        color: colors[Math.floor(Math.random() * colors.length)],
       }));
     }
 
@@ -61,7 +45,6 @@ export function SpaceCanvas() {
         rafId = requestAnimationFrame(drawFrame);
         return;
       }
-      // ~45fps cap to protect battery and GPU on laptops/phones
       if (now - lastTime < 22) {
         rafId = requestAnimationFrame(drawFrame);
         return;
@@ -81,27 +64,8 @@ export function SpaceCanvas() {
           }
         }
         ctx.beginPath();
-        ctx.arc(s.x + mouseX * 0.18, s.y + mouseY * 0.18, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(241, 245, 249, ${s.alpha})`;
-        ctx.fill();
-      }
-
-      for (const d of dust) {
-        if (!reduceMotion) {
-          d.x += d.vx;
-          d.y += d.vy;
-          if (d.y > height + 12) d.y = -12;
-          if (d.x > width + 12) d.x = -12;
-          if (d.x < -12) d.x = width + 12;
-        }
-        const px = d.x + mouseX * 0.45;
-        const py = d.y + mouseY * 0.45;
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, d.r * 3.4);
-        grad.addColorStop(0, `${d.color} ${d.alpha})`);
-        grad.addColorStop(1, `${d.color} 0)`);
-        ctx.beginPath();
-        ctx.arc(px, py, d.r * 3.4, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
+        ctx.arc(s.x + mouseX * 0.16, s.y + mouseY * 0.16, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
         ctx.fill();
       }
 
@@ -111,8 +75,8 @@ export function SpaceCanvas() {
     }
 
     const onMouseMove = (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 14;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 14;
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 12;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 12;
     };
 
     setup();
@@ -127,5 +91,12 @@ export function SpaceCanvas() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} id="space-canvas" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      id="space-canvas"
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+    />
+  );
 }

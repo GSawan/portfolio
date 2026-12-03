@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cosmos: #030014;
-  --mouse-x: 50vw;
-  --mouse-y: 30vh;
+  --bg-oled: #000000;
 }
 
-html {
-  background-color: var(--bg-cosmos);
+html,
+body {
+  background-color: #000000;
   color: #f8fafc;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
 }
 
 h1, h2, h3, .font-display {
@@ -20,86 +20,55 @@ h1, h2, h3, .font-display {
   font-family: "JetBrains Mono", Consolas, monospace;
 }
 
-/* Linear / Vercel style subtle mouse spotlight aura (desktop hover pointers only) */
-.spotlight-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    520px circle at var(--mouse-x) var(--mouse-y),
-    rgba(168, 85, 247, 0.13),
-    rgba(56, 189, 248, 0.05) 38%,
-    transparent 70%
-  );
-  transition: opacity 0.3s ease;
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
-@media (hover: none) and (pointer: coarse) {
-  .spotlight-overlay {
-    display: none;
+/* Hide system cursor on desktop fine pointers when translucent ball cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body.ball-cursor-enabled,
+  body.ball-cursor-enabled * {
+    cursor: none !important;
   }
 }
 
-/* High-contrast cosmic glass cards */
+/* Pitch-black OLED glass cards */
 .glass-panel {
-  background: rgba(9, 6, 28, 0.68);
-  border: 1px solid rgba(139, 92, 246, 0.28);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .glass-panel:hover {
-  border-color: rgba(168, 85, 247, 0.62);
-  box-shadow:
-    0 18px 46px rgba(88, 28, 135, 0.28),
-    inset 0 0 24px rgba(139, 92, 246, 0.08);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
-/* 3D beveled glossy icon cube for tech logos */
-.logo-cube-3d {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(30, 20, 68, 0.92), rgba(8, 5, 24, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.55),
-    0 0 24px var(--icon-glow, rgba(168, 85, 247, 0.4)),
-    inset 0 1px 1px rgba(255, 255, 255, 0.32),
-    inset 0 -3px 8px rgba(0, 0, 0, 0.65);
-  transform-style: preserve-3d;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+/* Flat pitch-black buttons with zero glow */
+.btn-flat-black {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.logo-cube-3d::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%);
-  pointer-events: none;
-}
-
-.logo-cube-3d:hover {
-  transform: translateY(-4px) scale(1.06);
-  box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.65),
-    0 0 34px var(--icon-glow, rgba(168, 85, 247, 0.72)),
-    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+.btn-flat-black:hover {
+  background-color: #0a0a0a;
+  border-color: rgba(255, 255, 255, 0.65);
+  transform: translateY(-1px);
 }
 
 /* Subtle floating animation for constellation nodes */
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px); }
-  50%      { transform: translateY(-8px); }
+  50%      { transform: translateY(-7px); }
 }
 
 .animate-float-slow {
-  animation: floatSlow 5s ease-in-out infinite;
+  animation: floatSlow 5.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

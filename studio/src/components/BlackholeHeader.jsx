@@ -4,19 +4,25 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Real looping NASA black hole accretion disk video header blended smoothly into #030014 cosmos
+// OLED Pitch-Black Space Blackhole Video Header
+// Uses direct H.264 MP4 src at z-[1] right below the navbar so the blackhole is never clipped or stuck hidden
 export function BlackholeHeader() {
   const wrapRef = useRef(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
+    const vid = videoRef.current;
+    if (vid) {
+      vid.muted = true;
+      vid.play().catch(() => {});
+    }
+
     const el = wrapRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
       gsap.to(el, {
-        y: 80,
-        scale: 1.06,
-        opacity: 0.35,
+        y: 65,
         ease: "none",
         scrollTrigger: {
           trigger: document.body,
@@ -34,30 +40,25 @@ export function BlackholeHeader() {
     <div
       ref={wrapRef}
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 left-0 right-0 -z-10 h-[540px] overflow-hidden"
+      className="pointer-events-none absolute top-14 left-0 right-0 z-[1] h-[540px] overflow-hidden"
     >
-      {/* Seamless Relativistic Black Hole Accretion Simulation Loop */}
       <video
+        ref={videoRef}
+        src="./media/blackhole.mp4"
         autoPlay
         muted
         loop
         playsInline
         preload="auto"
-        className="absolute -top-24 left-1/2 h-[620px] w-full max-w-[1320px] -translate-x-1/2 object-cover opacity-85 mix-blend-screen"
-      >
-        <source src="./media/blackhole.webm" type="video/webm" />
-        <source src="./media/blackhole.mp4" type="video/mp4" />
-      </video>
-
-      {/* Purple accretion light wash + seamless fade into deep #030014 space */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 54% at 50% 6%, rgba(168, 85, 247, 0.32), rgba(56, 189, 248, 0.08) 45%, transparent 72%)",
-        }}
+        onCanPlay={() => videoRef.current?.play().catch(() => {})}
+        className="mx-auto block h-[540px] w-full max-w-[1320px] object-cover object-center opacity-95 mix-blend-screen"
       />
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#030014] via-[#030014]/85 to-transparent" />
+
+      {/* Seamless fade into pure #000000 OLED black at edges */}
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black via-black/70 to-transparent" />
+      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black to-transparent" />
+      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black to-transparent" />
     </div>
   );
 }
